@@ -17,13 +17,43 @@
     </properties>
     
     <dependencies>
-        <!-- MySQL Connector -->
-        <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <version>8.0.33</version>
-        </dependency>
+        
+        <!-- Hibernate Core -->
+	<dependency>
+	    <groupId>org.hibernate.orm</groupId>
+	    <artifactId>hibernate-core</artifactId>
+	    <version>6.4.4.Final</version>
+	</dependency>
+	
+	<!-- MySQL Connector -->
+	<dependency>
+	    <groupId>mysql</groupId>
+	    <artifactId>mysql-connector-java</artifactId>
+	    <version>8.0.33</version>
+	</dependency>
+	
+	<!-- JPA API -->
+	<dependency>
+	    <groupId>jakarta.persistence</groupId>
+	    <artifactId>jakarta.persistence-api</artifactId>
+	    <version>3.1.0</version>
+	</dependency>
+	
+	<!-- Hibernate Validator (opcional pero recomendado) -->
+	<dependency>
+	    <groupId>org.hibernate.validator</groupId>
+	    <artifactId>hibernate-validator</artifactId>
+	    <version>8.0.1.Final</version>
+	</dependency>
+	
+	<dependency>
+	    <groupId>org.glassfish.expressly</groupId>
+	    <artifactId>expressly</artifactId>
+	    <version>5.0.0</version>
+	</dependency>
     </dependencies>
+    
+    
     
     <build>
         <plugins>

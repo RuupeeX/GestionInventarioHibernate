@@ -1,12 +1,46 @@
 package com.store;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+@Entity
+@Table(name = "products")
 public class Product {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
+    @Column(name = "name", nullable = false, length = 100)
+    @NotBlank(message = "El nombre del producto no puede estar vacío")
+    @Size(max = 100, message = "El nombre no puede exceder 100 caracteres")
     private String name;
+
+    @Column(name = "price", nullable = false)
+    @Min(value = 0, message = "El precio no puede ser negativo")
     private double price;
+
+    @Column(name = "stock", nullable = false)
+    @Min(value = 0, message = "El stock no puede ser negativo")
     private int stock;
+
+    @Column(name = "category", nullable = false)
+    @NotBlank(message = "La categoría del producto no puede estar vacía")
     private String category;
+
+    @Column(name = "description", length = 500)
+    @NotBlank(message = "La descripción no puede estar vacía")
+    @Size(max = 500, message = "La descripción no puede exceder 500 caracteres")
     private String description;
+
+    // Constructor por defecto (requerido por Hibernate)
+    public Product() {}
 
     // Constructor sin id (para nuevos productos)
     public Product(String name, double price, int stock, String category, String description) 
@@ -29,7 +63,7 @@ public class Product {
         setDescription(description);
     }
 
-    // Getters y Setters con validación
+    // Getters y Setters
     public int getId() {
         return id;
     }

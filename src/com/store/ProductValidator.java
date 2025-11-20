@@ -28,11 +28,11 @@ public class ProductValidator {
      */
     public static void validateName(String name) throws InvalidProductException {
         if (name == null || name.trim().isEmpty()) {
-            throw new InvalidProductException("El nombre del producto no puede estar vacío");
+            throw new InvalidProductException(" El nombre del producto no puede estar vacío");
         }
         if (name.length() > MAX_NAME_LENGTH) {
             throw new InvalidProductException(
-                String.format("El nombre del producto no puede exceder %d caracteres", MAX_NAME_LENGTH)
+                String.format(" El nombre del producto no puede exceder %d caracteres", MAX_NAME_LENGTH)
             );
         }
     }
@@ -43,11 +43,14 @@ public class ProductValidator {
     public static void validatePrice(double price) throws InvalidProductException {
         if (price < MIN_PRICE) {
             throw new InvalidProductException(
-                String.format("El precio no puede ser negativo. Valor recibido: %.2f", price)
+                String.format(" El precio no puede ser negativo. Valor recibido: %.2f", price)
             );
         }
+        if (price > 1000000) { // Límite máximo razonable
+            throw new InvalidProductException(" El precio es demasiado alto");
+        }
         if (Double.isNaN(price) || Double.isInfinite(price)) {
-            throw new InvalidProductException("El precio debe ser un número válido");
+            throw new InvalidProductException(" El precio debe ser un número válido");
         }
     }
     
@@ -57,8 +60,11 @@ public class ProductValidator {
     public static void validateStock(int stock) throws InvalidProductException {
         if (stock < MIN_STOCK) {
             throw new InvalidProductException(
-                String.format("El stock no puede ser negativo. Valor recibido: %d", stock)
+                String.format("❌ El stock no puede ser negativo. Valor recibido: %d", stock)
             );
+        }
+        if (stock > 10000) { // Límite máximo razonable
+            throw new InvalidProductException(" El stock es demasiado alto");
         }
     }
     
@@ -67,7 +73,10 @@ public class ProductValidator {
      */
     public static void validateCategory(String category) throws InvalidProductException {
         if (category == null || category.trim().isEmpty()) {
-            throw new InvalidProductException("La categoría del producto no puede estar vacía");
+            throw new InvalidProductException(" La categoría del producto no puede estar vacía");
+        }
+        if (category.length() > 50) {
+            throw new InvalidProductException(" La categoría es demasiado larga");
         }
     }
     
@@ -75,13 +84,12 @@ public class ProductValidator {
      * Valida la descripción del producto
      */
     public static void validateDescription(String description) throws InvalidProductException {
-    	if (description == null || description.trim().isEmpty()) {
-    		throw new InvalidProductException("La descripción no puede estar vacía");
-    	}
-
-        if (description != null && description.length() > MAX_DESCRIPTION_LENGTH) {
+        if (description == null || description.trim().isEmpty()) {
+            throw new InvalidProductException(" La descripción no puede estar vacía");
+        }
+        if (description.length() > MAX_DESCRIPTION_LENGTH) {
             throw new InvalidProductException(
-                String.format("La descripción no puede exceder %d caracteres", MAX_DESCRIPTION_LENGTH)
+                String.format(" La descripción no puede exceder %d caracteres", MAX_DESCRIPTION_LENGTH)
             );
         }
     }
@@ -90,10 +98,14 @@ public class ProductValidator {
      * Valida una actualización de stock
      */
     public static void validateStockUpdate(int currentStock, int quantity) throws InvalidProductException {
+        if (quantity == 0) {
+            throw new InvalidProductException(" La cantidad no puede ser cero");
+        }
+        
         int newStock = currentStock + quantity;
         if (newStock < MIN_STOCK) {
             throw new InvalidProductException(
-                String.format("La operación resultaría en stock negativo. Stock actual: %d, Cantidad: %d", 
+                String.format(" La operación resultaría en stock negativo. Stock actual: %d, Cantidad: %d", 
                     currentStock, quantity)
             );
         }
